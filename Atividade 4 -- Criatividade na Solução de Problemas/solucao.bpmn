@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:definitions xmlns:ns0="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:ns2="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:ns3="http://www.omg.org/spec/DD/20100524/DC" xmlns:ns4="http://www.omg.org/spec/DD/20100524/DI" xmlns:ns1="http://camunda.org/schema/modeler/1.0" id="Definitions_05ocjpa" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.38.1" ns1:executionPlatform="Camunda Cloud" ns1:executionPlatformVersion="8.7.0">
+  <ns0:collaboration id="Collaboration_0x2mb41">
+    <ns0:participant id="Participant_1aa8bcx" processRef="Process_0ztay6i" />
+  </ns0:collaboration>
+  <ns0:process id="Process_0ztay6i" isExecutable="true">
+    <ns0:exclusiveGateway id="Gateway_0humt4u" name="Aprovação do segurança?">
+      <ns0:incoming>Flow_10ac0a6</ns0:incoming>
+      <ns0:outgoing>Flow_1069hks</ns0:outgoing>
+      <ns0:outgoing>Flow_161wb2o</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:sequenceFlow id="Flow_1069hks" name="Aprovado" sourceRef="Gateway_0humt4u" targetRef="Activity_033vsax" />
+    <ns0:startEvent id="StartEvent_1" name="Chegada do visitante">
+      <ns0:outgoing>Flow_0gpgvup</ns0:outgoing>
+    </ns0:startEvent>
+    <ns0:endEvent id="Event_1fjc2n4" name="Entrada recusada">
+      <ns0:incoming>Flow_1w05qqd</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:task id="Activity_0hc16zg" name="Finalizar e guardar no histórico">
+      <ns0:incoming>Flow_0tepbbq</ns0:incoming>
+      <ns0:outgoing>Flow_1ex5rdw</ns0:outgoing>
+    </ns0:task>
+    <ns0:sequenceFlow id="Flow_0appebb" sourceRef="Activity_0eyg2m7" targetRef="Activity_0opiihl" />
+    <ns0:sequenceFlow id="Flow_0eddk52" sourceRef="Activity_0el4ifd" targetRef="Activity_08gglj5" />
+    <ns0:sequenceFlow id="Flow_0gpgvup" sourceRef="StartEvent_1" targetRef="Activity_18vsd3l" />
+    <ns0:sequenceFlow id="Flow_0je9ezu" sourceRef="Activity_033vsax" targetRef="Activity_1dvd27p" />
+    <ns0:sequenceFlow id="Flow_0tepbbq" sourceRef="Activity_1dvd27p" targetRef="Activity_0hc16zg" />
+    <ns0:sequenceFlow id="Flow_0v343tl" sourceRef="Activity_18vsd3l" targetRef="Activity_1xki0dh" />
+    <ns0:sequenceFlow id="Flow_10ac0a6" sourceRef="Activity_08gglj5" targetRef="Gateway_0humt4u" />
+    <ns0:sequenceFlow id="Flow_1ex5rdw" sourceRef="Activity_0hc16zg" targetRef="Event_1cv7ydp" />
+    <ns0:sequenceFlow id="Flow_1nhkbau" sourceRef="Activity_1xki0dh" targetRef="Activity_0el4ifd" />
+    <ns0:sequenceFlow id="Flow_1w05qqd" sourceRef="Activity_0opiihl" targetRef="Event_1fjc2n4" />
+    <ns0:task id="Activity_08gglj5" name="O segurança recebe a solicitação">
+      <ns0:incoming>Flow_0eddk52</ns0:incoming>
+      <ns0:outgoing>Flow_10ac0a6</ns0:outgoing>
+    </ns0:task>
+    <ns0:task id="Activity_1xki0dh" name="recepcionista/portaria cadastra nome e motivo da visita">
+      <ns0:incoming>Flow_0v343tl</ns0:incoming>
+      <ns0:outgoing>Flow_1nhkbau</ns0:outgoing>
+    </ns0:task>
+    <ns0:sequenceFlow id="Flow_161wb2o" name="recusado" sourceRef="Gateway_0humt4u" targetRef="Activity_0eyg2m7" />
+    <ns0:task id="Activity_0eyg2m7" name="Registrar como recusado">
+      <ns0:incoming>Flow_161wb2o</ns0:incoming>
+      <ns0:outgoing>Flow_0appebb</ns0:outgoing>
+    </ns0:task>
+    <ns0:task id="Activity_033vsax" name="Registrar horário de entrada">
+      <ns0:incoming>Flow_1069hks</ns0:incoming>
+      <ns0:outgoing>Flow_0je9ezu</ns0:outgoing>
+    </ns0:task>
+    <ns0:task id="Activity_1dvd27p" name="Registrar horário de saída">
+      <ns0:incoming>Flow_0je9ezu</ns0:incoming>
+      <ns0:outgoing>Flow_0tepbbq</ns0:outgoing>
+    </ns0:task>
+    <ns0:task id="Activity_0opiihl" name="Retorna feedback negativo">
+      <ns0:incoming>Flow_0appebb</ns0:incoming>
+      <ns0:outgoing>Flow_1w05qqd</ns0:outgoing>
+    </ns0:task>
+    <ns0:task id="Activity_0el4ifd" name="Sistema gera registro pendente">
+      <ns0:incoming>Flow_1nhkbau</ns0:incoming>
+      <ns0:outgoing>Flow_0eddk52</ns0:outgoing>
+    </ns0:task>
+    <ns0:endEvent id="Event_1cv7ydp" name="Visita registrada">
+      <ns0:incoming>Flow_1ex5rdw</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:task id="Activity_18vsd3l" name="Visitante chega">
+      <ns0:incoming>Flow_0gpgvup</ns0:incoming>
+      <ns0:outgoing>Flow_0v343tl</ns0:outgoing>
+    </ns0:task>
+  </ns0:process>
+  <ns2:BPMNDiagram id="BPMNDiagram_1">
+    <ns2:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0x2mb41">
+      <ns2:BPMNShape id="Participant_1aa8bcx_di" bpmnElement="Participant_1aa8bcx" isHorizontal="true">
+        <ns3:Bounds x="132" y="55" width="1466" height="465" />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_1dvd27p_di" bpmnElement="Activity_1dvd27p">
+        <ns3:Bounds x="560" y="270" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Event_1cv7ydp_di" bpmnElement="Event_1cv7ydp">
+        <ns3:Bounds x="282" y="292" width="36" height="36" />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Gateway_0humt4u_di" bpmnElement="Gateway_0humt4u" isMarkerVisible="true">
+        <ns3:Bounds x="915" y="155" width="50" height="50" />
+        <ns2:BPMNLabel>
+          <ns3:Bounds x="906" y="126" width="68" height="27" />
+        </ns2:BPMNLabel>
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_033vsax_di" bpmnElement="Activity_033vsax">
+        <ns3:Bounds x="750" y="270" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_08gglj5_di" bpmnElement="Activity_08gglj5">
+        <ns3:Bounds x="750" y="140" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_1xki0dh_di" bpmnElement="Activity_1xki0dh">
+        <ns3:Bounds x="430" y="140" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_0eyg2m7_di" bpmnElement="Activity_0eyg2m7">
+        <ns3:Bounds x="1160" y="140" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_0hc16zg_di" bpmnElement="Activity_0hc16zg">
+        <ns3:Bounds x="430" y="270" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_0el4ifd_di" bpmnElement="Activity_0el4ifd">
+        <ns3:Bounds x="590" y="140" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <ns3:Bounds x="182" y="162" width="36" height="36" />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_18vsd3l_di" bpmnElement="Activity_18vsd3l">
+        <ns3:Bounds x="270" y="140" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Event_1fjc2n4_di" bpmnElement="Event_1fjc2n4">
+        <ns3:Bounds x="1032" y="422" width="36" height="36" />
+        <ns2:BPMNLabel>
+          <ns3:Bounds x="1006" y="458" width="88" height="14" />
+        </ns2:BPMNLabel>
+      </ns2:BPMNShape>
+      <ns2:BPMNShape id="Activity_0opiihl_di" bpmnElement="Activity_0opiihl">
+        <ns3:Bounds x="1160" y="290" width="100" height="80" />
+        <ns2:BPMNLabel />
+      </ns2:BPMNShape>
+      <ns2:BPMNEdge id="Flow_161wb2o_di" bpmnElement="Flow_161wb2o">
+        <ns4:waypoint x="965" y="180" />
+        <ns4:waypoint x="1160" y="180" />
+        <ns2:BPMNLabel>
+          <ns3:Bounds x="1040" y="162" width="46" height="14" />
+        </ns2:BPMNLabel>
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_1069hks_di" bpmnElement="Flow_1069hks">
+        <ns4:waypoint x="940" y="205" />
+        <ns4:waypoint x="940" y="310" />
+        <ns4:waypoint x="850" y="310" />
+        <ns2:BPMNLabel>
+          <ns3:Bounds x="876" y="293" width="47" height="14" />
+        </ns2:BPMNLabel>
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_0eddk52_di" bpmnElement="Flow_0eddk52">
+        <ns4:waypoint x="690" y="180" />
+        <ns4:waypoint x="750" y="180" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_0gpgvup_di" bpmnElement="Flow_0gpgvup">
+        <ns4:waypoint x="218" y="180" />
+        <ns4:waypoint x="270" y="180" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_0je9ezu_di" bpmnElement="Flow_0je9ezu">
+        <ns4:waypoint x="750" y="310" />
+        <ns4:waypoint x="660" y="310" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_0tepbbq_di" bpmnElement="Flow_0tepbbq">
+        <ns4:waypoint x="560" y="310" />
+        <ns4:waypoint x="530" y="310" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_0v343tl_di" bpmnElement="Flow_0v343tl">
+        <ns4:waypoint x="370" y="180" />
+        <ns4:waypoint x="430" y="180" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_10ac0a6_di" bpmnElement="Flow_10ac0a6">
+        <ns4:waypoint x="850" y="180" />
+        <ns4:waypoint x="915" y="180" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_1ex5rdw_di" bpmnElement="Flow_1ex5rdw">
+        <ns4:waypoint x="430" y="310" />
+        <ns4:waypoint x="318" y="310" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_1nhkbau_di" bpmnElement="Flow_1nhkbau">
+        <ns4:waypoint x="530" y="180" />
+        <ns4:waypoint x="590" y="180" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_0appebb_di" bpmnElement="Flow_0appebb">
+        <ns4:waypoint x="1210" y="220" />
+        <ns4:waypoint x="1210" y="290" />
+      </ns2:BPMNEdge>
+      <ns2:BPMNEdge id="Flow_1w05qqd_di" bpmnElement="Flow_1w05qqd">
+        <ns4:waypoint x="1160" y="330" />
+        <ns4:waypoint x="1114" y="330" />
+        <ns4:waypoint x="1114" y="440" />
+        <ns4:waypoint x="1068" y="440" />
+      </ns2:BPMNEdge>
+    </ns2:BPMNPlane>
+  </ns2:BPMNDiagram>
+</ns0:definitions>
